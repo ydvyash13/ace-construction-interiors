@@ -1,0 +1,425 @@
+/* ace-interiors/css/animations.css */
+
+/* ==========================================================================
+   1. LUXURY MOTION SYSTEM TOKENS
+   ========================================================================== */
+:root {
+    /* Award-winning cubic bezier for architectural-grade motion */
+    --easing-premium: cubic-bezier(0.22, 1, 0.36, 1);
+    --easing-magnetic: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    --transition-premium: all 1.2s var(--easing-premium);
+    --transition-fast: all 0.4s var(--easing-premium);
+    --transition-magnetic: all 0.5s var(--easing-magnetic);
+}
+
+/* Base custom interactive cursors for elite feel (disabled on touchscreens) */
+@media (pointer: fine) {
+    body {
+        cursor: none; /* Hide default pointer to favor our high-end follower */
+    }
+    a, button, select, input, textarea, .gallery-item, .service-card, .hamburger {
+        cursor: none !important;
+    }
+}
+
+/* ==========================================================================
+   2. CUSTOM CURSOR FOLLOWER
+   ========================================================================== */
+.luxury-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 8px;
+    height: 8px;
+    background-color: var(--color-brand);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: width 0.3s var(--easing-premium), height 0.3s var(--easing-premium), background-color 0.3s var(--easing-premium);
+}
+
+.luxury-cursor-follower {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 32px;
+    height: 32px;
+    border: 1px solid rgba(0, 173, 198, 0.35); /* Subtle teal halo */
+    background-color: rgba(0, 173, 198, 0.02);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: transform 0.08s linear, width 0.3s var(--easing-premium), height 0.3s var(--easing-premium), border-color 0.3s var(--easing-premium), background-color 0.3s var(--easing-premium);
+    will-change: left, top;
+}
+
+/* Interactive Cursor States */
+body.is-hovering .luxury-cursor {
+    width: 12px;
+    height: 12px;
+    background-color: var(--color-brand-light);
+}
+
+body.is-hovering .luxury-cursor-follower {
+    width: 48px;
+    height: 48px;
+    border-color: var(--color-brand);
+    background-color: rgba(0, 173, 198, 0.1);
+}
+
+body.is-clicking .luxury-cursor {
+    transform: translate(-50%, -50%) scale(0.65);
+    background-color: var(--color-brand-dark);
+}
+
+body.is-clicking .luxury-cursor-follower {
+    transform: translate(-50%, -50%) scale(0.85);
+    border-color: var(--color-white);
+}
+
+/* ==========================================================================
+   3. SCROLL PROGRESS INDICATOR
+   ========================================================================== */
+.scroll-progress-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 2.5px;
+    background-color: rgba(255, 255, 255, 0.04);
+    z-index: 9999;
+    pointer-events: none;
+}
+
+.scroll-progress-bar {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--color-brand), var(--color-brand-light));
+    transition: width 0.1s linear;
+}
+
+/* ==========================================================================
+   4. LUXURY MATTE PRELOADER & LOGO ANIMATION
+   ========================================================================== */
+.luxury-preloader {
+    position: fixed;
+    inset: 0;
+    background-color: #080808; /* Luxury deep charcoal matte */
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.8s var(--easing-premium), visibility 0.8s var(--easing-premium);
+    opacity: 1;
+    visibility: visible;
+}
+
+.luxury-preloader--hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.preloader-lockup {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    text-align: center;
+}
+
+.preloader-svg {
+    transform: scale(0.9);
+    opacity: 0;
+    animation: preloaderLogoIn 0.8s var(--easing-premium) forwards;
+}
+
+.preloader-line-container {
+    width: 140px;
+    height: 1px;
+    background-color: rgba(255, 255, 255, 0.1);
+    position: relative;
+    overflow: hidden;
+    border-radius: 4px;
+}
+
+.preloader-line-active {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 0%;
+    background-color: var(--color-brand);
+    animation: preloaderLineFill 1.2s var(--easing-premium) forwards;
+}
+
+.preloader-text {
+    font-family: var(--font-serif);
+    font-size: 16px;
+    letter-spacing: 0.15em;
+    color: var(--color-white);
+    opacity: 0;
+    transform: translateY(10px);
+    animation: preloaderTextIn 0.8s var(--easing-premium) 0.3s forwards;
+}
+
+@keyframes preloaderLogoIn {
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes preloaderTextIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes preloaderLineFill {
+    0% { width: 0%; }
+    100% { width: 100%; }
+}
+
+/* ==========================================================================
+   5. PAGE TRANSITION OVERLAY
+   ========================================================================== */
+.page-transition-shutter {
+    position: fixed;
+    inset: 0;
+    background-color: #000000; /* Luxury deep charcoal matte matching our brand feel */
+    z-index: 9995;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+}
+
+.page-transition-shutter--active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+/* ==========================================================================
+   6. CINEMATIC HERO ENTRANCE (LINE-BY-LINE REVEALS)
+   ========================================================================== */
+/* Slow scaling Ken Burns movement triggered instantly on load */
+.hero__bg-img {
+    transform: scale(1.15);
+    transition: transform 12s cubic-bezier(0.1, 0.8, 0.2, 1);
+}
+
+body.loaded .hero__bg-img {
+    transform: scale(1.05); /* Soft, extremely slow retreat */
+}
+
+/* Staggered entrance for hero metrics & tags */
+.hero__badge,
+.hero__heading,
+.hero__subheading,
+.hero__highlights,
+.hero__buttons {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 1.2s var(--easing-premium), transform 1.2s var(--easing-premium);
+}
+
+body.loaded .hero__badge { opacity: 1; transform: translateY(0); transition-delay: 0.2s; }
+body.loaded .hero__heading { opacity: 1; transform: translateY(0); transition-delay: 0.35s; }
+body.loaded .hero__subheading { opacity: 1; transform: translateY(0); transition-delay: 0.5s; }
+body.loaded .hero__highlights { opacity: 1; transform: translateY(0); transition-delay: 0.6s; }
+body.loaded .hero__buttons { opacity: 1; transform: translateY(0); transition-delay: 0.75s; }
+
+/* Optional Parallax tracking variables */
+.parallax-layer {
+    will-change: transform;
+}
+
+/* ==========================================================================
+   7. RESTRAINED SCROLL REVEAL (SUBTLE GLASS AND ESCAPE LIFTS)
+   ========================================================================== */
+.scroll-reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity 1.2s var(--easing-premium), transform 1.2s var(--easing-premium);
+    will-change: transform, opacity;
+}
+
+.scroll-reveal--visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Stagger Delay Utility Generators */
+.scroll-stagger-parent > * {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 1s var(--easing-premium), transform 1s var(--easing-premium);
+}
+
+.scroll-stagger-parent.scroll-reveal--visible > * {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.scroll-stagger-parent.scroll-reveal--visible > *:nth-child(1) { transition-delay: 0.08s; }
+.scroll-stagger-parent.scroll-reveal--visible > *:nth-child(2) { transition-delay: 0.16s; }
+.scroll-stagger-parent.scroll-reveal--visible > *:nth-child(3) { transition-delay: 0.24s; }
+.scroll-stagger-parent.scroll-reveal--visible > *:nth-child(4) { transition-delay: 0.32s; }
+.scroll-stagger-parent.scroll-reveal--visible > *:nth-child(5) { transition-delay: 0.40s; }
+.scroll-stagger-parent.scroll-reveal--visible > *:nth-child(6) { transition-delay: 0.48s; }
+
+/* ==========================================================================
+   8. PORTFOLIO cinematic transitions & bento hovers
+   ========================================================================== */
+.gallery-item {
+    will-change: transform;
+}
+
+.gallery-item__img {
+    filter: brightness(0.65) grayscale(0.25);
+    transition: transform 1.5s var(--easing-premium), filter 1.5s var(--easing-premium);
+}
+
+.gallery-item:hover .gallery-item__img {
+    transform: scale(1.065);
+    filter: brightness(0.95) grayscale(0);
+}
+
+.gallery-item__overlay {
+    background: linear-gradient(to top, rgba(8, 8, 8, 0.95) 0%, rgba(8, 8, 8, 0.4) 40%, transparent 100%);
+    transition: opacity 0.8s var(--easing-premium);
+}
+
+.gallery-item__sub {
+    transform: translateY(8px);
+    opacity: 0;
+    transition: transform 0.6s var(--easing-premium), opacity 0.6s var(--easing-premium);
+}
+
+.gallery-item:hover .gallery-item__sub {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+/* ==========================================================================
+   9. LIQUID BRAND CURVES & NAV TRANSITIONS
+   ========================================================================== */
+/* Translucent Navbar Glass Effect */
+.header {
+    background-color: transparent !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+    transition: background-color 0.8s var(--easing-premium), height 0.8s var(--easing-premium), border-color 0.8s var(--easing-premium), box-shadow 0.8s var(--easing-premium);
+}
+
+.header--scrolled {
+    background-color: rgba(12, 12, 12, 0.75) !important;
+    backdrop-filter: blur(20px) saturate(140%) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(140%) !important;
+    border-bottom: 1px solid rgba(0, 173, 198, 0.12) !important;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+}
+
+/* Menu slide alignment */
+.menu-link {
+    transition: color 0.4s var(--easing-premium);
+}
+
+.menu-link::after {
+    content: "";
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0%;
+    height: 1px;
+    background-color: var(--color-brand);
+    transition: width 0.4s var(--easing-premium);
+}
+
+.menu-link:hover::after,
+.menu-link--accent::after {
+    width: 100%;
+}
+
+/* ==========================================================================
+   10. MAGNETIC/TACTILE BTN HOVERS & ROTATING SVGS
+   ========================================================================== */
+.btn {
+    position: relative;
+    overflow: hidden;
+    will-change: transform, box-shadow;
+}
+
+.btn::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background-color: rgba(255, 255, 255, 0.08);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s var(--easing-premium), height 0.6s var(--easing-premium);
+}
+
+.btn:hover::before {
+    width: 300%;
+    height: 300%;
+}
+
+.btn--brand:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 10px 25px rgba(0, 173, 198, 0.35);
+}
+
+.btn--outline:hover {
+    transform: translateY(-2px) scale(1.02);
+    background-color: rgba(0, 173, 198, 0.05);
+}
+
+/* Rotating icon on hover representing engineering precision */
+.phone-cta:hover .phone-svg {
+    transform: rotate(360deg);
+}
+
+.phone-svg {
+    transition: transform 1s var(--easing-premium);
+}
+
+/* ==========================================================================
+   11. BASIC FLOAT TRIGGERS
+   ========================================================================== */
+@keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+    100% { transform: translateY(0); }
+}
+
+.animate-float {
+    animation: float 4s ease-in-out infinite;
+}
+
+/* Mobile responsive fixes */
+@media (max-width: 768px) {
+    /* Safe motion settings on mobile */
+    .luxury-cursor, .luxury-cursor-follower {
+        display: none !important;
+    }
+    body {
+        cursor: auto !important;
+    }
+    .hero__bg-img {
+        transition: none !important;
+        transform: none !important;
+    }
+    .scroll-reveal {
+        transition-duration: 0.6s !important;
+        transform: translateY(20px) !important;
+    }
+}
